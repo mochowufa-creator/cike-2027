@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#faf9f5">
-<meta name="app-build" content="2027.01.01.2148">
+<meta name="app-build" content="2027.01.01.2203">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1160,6 +1160,54 @@ html[data-theme="dark"] .author__gh{background:rgba(255,255,255,.05)}
 .aibox__load{color:var(--ink-2);animation:aipulse 1.2s ease-in-out infinite}
 @keyframes aipulse{0%,100%{opacity:.5}50%{opacity:1}}
 
+/* ==========================================================================
+   15 · 遗忘曲线（按背诵算法 R(t)=e^(−t/S) 实时计算）
+   ========================================================================== */
+.rc-curve{overflow:hidden}
+.rcv-now{font-size:11.5px;font-weight:600;color:var(--terra-ink);font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
+.rcv-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 10px}
+.rcv-tabs[hidden]{display:none!important}
+.rcv-tab{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;color:var(--ink-2);background:rgba(255,255,255,.5);border:1px solid var(--line);
+  white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .2s,color .2s,border-color .2s}
+html[data-theme="dark"] .rcv-tab{background:rgba(255,255,255,.05)}
+.rcv-tab.is-on{background:var(--terra-soft);border-color:rgba(217,119,87,.45);color:var(--terra-ink)}
+.rcv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.rcv-stat{padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.42);border:1px solid var(--line);min-width:0}
+html[data-theme="dark"] .rcv-stat{background:rgba(255,255,255,.04)}
+.rcv-stat span{display:block;font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcv-stat b{display:block;margin-top:1px;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.rcv-stat b em{font-style:normal;font-size:10px;font-weight:500;color:var(--ink-3);margin-left:1px}
+.rcv-stat.is-plan b{color:var(--sage-deep)}
+.rcv-stat.is-no b{color:var(--amber-deep)}
+.rcv-box{position:relative;min-height:170px;padding:2px 0 0}
+.rcv-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;overflow:visible}
+.rcv-grid{stroke:var(--line);stroke-width:1}
+.rcv-axis{stroke:var(--line-2);stroke-width:1}
+.rcv-tick{fill:var(--ink-3);font-size:9px;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.rcv-tick-now{fill:var(--terra-ink);font-weight:700}
+.rcv-ylab{fill:var(--ink-3);font-size:9px;font-family:var(--sans);text-anchor:end;font-variant-numeric:tabular-nums}
+.rcv-today{stroke:var(--terra);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.rcv-line-past{fill:none;stroke:var(--terra);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rcv-fill-past{fill:var(--terra);opacity:.09}
+.rcv-line-plan{fill:none;stroke:var(--sage);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rcv-fill-plan{fill:var(--sage);opacity:.07}
+.rcv-line-no{fill:none;stroke:var(--amber);stroke-width:1.8;stroke-dasharray:4 3.5;stroke-linecap:round}
+.rcv-dot{fill:var(--terra);stroke:var(--ivory);stroke-width:1.6}
+.rcv-dot-t{fill:var(--terra-deep);font-size:10px;font-weight:700;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.rcv-empty{display:flex;align-items:center;justify-content:center;min-height:150px;padding:14px;border-radius:13px;
+  border:1px dashed var(--line-2);font-size:12px;line-height:1.8;color:var(--ink-3);text-align:center}
+.rcv-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;color:var(--ink-3)}
+.rcv-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rcv-legend i{display:inline-block;width:16px;height:0;border-top:2px solid var(--terra);flex:0 0 auto}
+.rcv-legend i.is-plan{border-top-color:var(--sage)}
+.rcv-legend i.is-no{border-top:2px dashed var(--amber)}
+.rcv-tip{margin-top:8px}
+html[data-theme="dark"] .rcv-legend i{border-top-color:var(--terra)}
+html[data-theme="dark"] .rcv-legend i.is-plan{border-top-color:var(--sage)}
+html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
+@media (max-width:420px){.rcv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -1397,6 +1445,17 @@ html[data-theme="dark"] .author__gh{background:rgba(255,255,255,.05)}
               <button class="btn" id="recCollapseAll" type="button">收起全部</button>
               <small>每章都有「全部背完（已背诵完）」与「几个不熟」两个按钮；点下后自动算出并写明下次复习日期。</small>
             </div>
+          </article>
+          <article class="card rc-curve" id="recCurveCard">
+            <div class="card__head">
+              <h2 class="card__title">遗忘曲线 · 按你的背诵算法实时计算</h2>
+              <span class="rcv-now" id="recCurveNow">—</span>
+            </div>
+            <div class="rcv-tabs" id="recCurveTabs" hidden></div>
+            <div class="rcv-stats" id="recCurveStats"></div>
+            <div class="rcv-box" id="recCurveBox"></div>
+            <div class="rcv-legend" id="recCurveLegend"></div>
+            <p class="qztip rcv-tip" id="recCurveTip"></p>
           </article>
           <div id="chapList"></div>
         </div>
@@ -1665,6 +1724,7 @@ function freshState() {
     quiz: { wrong: {}, wrongDel: {}, done: {}, stat: { n: 0, ok: 0, d: {} }, filter: { y: 'all', t: 'all', mode: 'run' }, cur: '' },
     srs: { ch: {} },
     recMarks: {},
+    recLog: {},
     sync: { code: '', base: '', did: '', pushed: 0, at: 0 },
     ai: { on: true, url: '', key: '', model: '', at: 0 },
     aiCache: {}
@@ -1699,6 +1759,7 @@ function normalize(o) {
   if (o.quiz && typeof o.quiz === 'object') d.quiz = o.quiz;
   if (o.srs && typeof o.srs === 'object') d.srs = o.srs;
   if (o.recMarks && typeof o.recMarks === 'object') d.recMarks = o.recMarks;
+  if (o.recLog && typeof o.recLog === 'object') d.recLog = o.recLog;
   if (o.sync && typeof o.sync === 'object') d.sync = o.sync;
   if (o.ai && typeof o.ai === 'object') d.ai = o.ai;
   if (o.aiCache && typeof o.aiCache === 'object') d.aiCache = o.aiCache;
@@ -2318,7 +2379,7 @@ function bind() {
 /* ============================================================================
    10 · 答题区（历年真题 2014–2026）· 错题本 · 即时公布答案
    ============================================================================ */
-const APP_BUILD = '2027.01.01.2148';
+const APP_BUILD = '2027.01.01.2203';
 const QDATA = (function () { try { return JSON.parse($('#quizData').textContent || '[]'); } catch (e) { return []; } })();
 const NDATA = (function () { try { return JSON.parse($('#notesData').textContent || '[]'); } catch (e) { return []; } })();
 const CHDATA = (function () { try { return JSON.parse($('#chapterData').textContent || '[]'); } catch (e) { return []; } })();
@@ -2884,6 +2945,7 @@ const noteCache = {};
 let rcOpen = {};
 let rcMask = {};
 let rcMarkMode = {};
+let rcCurveSel = 'all';
 /* 没背熟的划线：S.recMarks["章节:块序号"] = 时间戳（正数=划了线；负数=取消划线的时间戳，用作同步墓碑） */
 function recMarksEnsure() { if (!S.recMarks || typeof S.recMarks !== 'object') S.recMarks = {}; return S.recMarks; }
 function recMarkKey(n, i) { return String(n) + ':' + String(i); }
@@ -2903,7 +2965,42 @@ function recMarkClear(n) {
   if (any) save();
   return any;
 }
+/* 复习日志：S.recLog["章节|时间戳"] = { k: 'ok'|'hard', s: 阶段, i: 该次复习后算法给出的稳定度(天) }
+   遗忘曲线的「实际轨迹」完全由这里的真实复习记录算出来，双端并集同步；清空全部一并清掉 */
+function recLogEnsure() { if (!S.recLog || typeof S.recLog !== 'object' || Array.isArray(S.recLog)) S.recLog = {}; return S.recLog; }
+function recLogAdd(n, kind, ts, st, iv) {
+  const L = recLogEnsure();
+  let t = Number(ts) || Date.now();
+  let k = String(n) + '|' + t;
+  while (L[k]) { t += 1; k = String(n) + '|' + t; }
+  L[k] = { k: kind === 'hard' ? 'hard' : 'ok', s: Math.round(Number(st) || 0), i: Math.max(0, Math.round(Number(iv) || 0)) };
+  return k;
+}
+/* 纯算法推进一步：与「全部背完 / 几个不熟」按钮完全同一套规则（recGrade 也调用它，图与排期不会算成两套） */
+function recNext(e, kind) {
+  const o = {
+    st: Math.max(-1, Math.min(8, Math.round(Number(e && e.st) || 0))),
+    hard: Math.max(0, Math.round(Number(e && e.hard) || 0)),
+    lapses: Math.max(0, Math.round(Number(e && e.lapses) || 0)),
+    iv: Math.max(0, Math.round(Number(e && e.iv) || 0))
+  };
+  if (kind === 'ok') {
+    o.st = o.st < 0 ? 0 : Math.min(8, o.st + 1);
+    let iv = IVS[o.st];
+    if (o.hard > 0) iv = Math.max(1, Math.round(iv * 0.85));   // 曾标记不熟：间隔略收紧
+    o.iv = iv;
+  } else {
+    o.lapses += 1; o.hard += 1;
+    if (o.st <= 0) { o.st = 0; o.iv = 0; }                    // 不熟：当天再背
+    else { o.st = Math.max(0, o.st - 2); o.iv = Math.max(1, Math.round(IVS[o.st] * 0.6)); }
+  }
+  return o;
+}
+/* 一次复习之后的稳定度 S（天）：算法写回的间隔；间隔为 0（当天再背）时按 1 天衰减 */
+function recSPost(st, iv) { return Math.max(1, Math.round(Number(iv) || 0) || IVS[Math.max(0, Math.min(8, Math.round(Number(st) || 0)))] || 1); }
+function recRet(days, S) { return Math.max(0, Math.min(1, Math.exp(-Math.max(0, days) / Math.max(1, S)))); }
 function recEnsure() {
+  recLogEnsure();
   recMarksEnsure();
   if (!S.srs || typeof S.srs !== 'object') S.srs = {};
   if (!S.srs.ch || typeof S.srs.ch !== 'object') S.srs.ch = {};
@@ -2924,23 +3021,17 @@ function recEnsure() {
   }
   return S.srs.ch;
 }
-function recReset() { if (S.srs) S.srs.ch = {}; S.recMarks = {}; rcOpen = {}; rcMask = {}; rcMarkMode = {}; }
+function recReset() { if (S.srs) S.srs.ch = {}; S.recMarks = {}; S.recLog = {}; rcOpen = {}; rcMask = {}; rcMarkMode = {}; rcCurveSel = 'all'; }
 
 function recGrade(n, kind) {
   recEnsure();
   const e = S.srs.ch[String(n)]; if (!e) return;
   const today = ymdLocal(new Date());
-  if (kind === 'ok') {
-    e.st = e.st < 0 ? 0 : Math.min(8, e.st + 1);
-    let iv = IVS[e.st];
-    if (e.hard > 0) iv = Math.max(1, Math.round(iv * 0.85));   // 曾标记不熟：间隔略收紧
-    e.iv = iv; e.due = addDays(today, iv);
-  } else {
-    e.lapses += 1; e.hard += 1;
-    if (e.st <= 0 || !e.last) { e.st = 0; e.iv = 0; e.due = today; }   // 不熟：当天再背
-    else { e.st = Math.max(0, e.st - 2); e.iv = Math.max(1, Math.round(IVS[e.st] * 0.6)); e.due = addDays(today, e.iv); }
-  }
+  const nx = recNext(kind === 'hard' && !e.last ? { st: -1, hard: e.hard, iv: 0, lapses: e.lapses } : e, kind);
+  e.st = nx.st; e.iv = nx.iv; e.hard = nx.hard; e.lapses = nx.lapses;
+  e.due = addDays(today, e.iv);           // 不熟且首阶时 iv=0 → due 就是今天
   e.reps += 1; e.last = today; e.lastK = kind; e.u = Date.now();
+  recLogAdd(n, kind, e.u, e.st, e.iv);    // 记入复习日志，供遗忘曲线重建真实轨迹
   save();
   rcRender();
   const info = recDue(e, today);
@@ -2961,10 +3052,222 @@ function recDue(e, today) {
 }
 function recStab(e) {
   if (!e.last) return { s: 0, r: 0, t: 0 };
-  const Sd = Math.max(1, e.iv || IVS[Math.max(0, e.st)] || 1);
+  const Sd = recSPost(e.st, e.iv);
   const t = Math.max(0, dayGap(e.last, ymdLocal(new Date())));
-  const r = Math.max(0, Math.min(1, Math.exp(-t / Sd)));
+  const r = recRet(t, Sd);
   return { s: Sd, r: r, t: t };
+}
+
+/* ---------- 遗忘曲线（真实复习日志 + 与排期同一套 SRS 算法逐日计算） ---------- */
+const CURVE_PAST = 14;     // 过去回看天数
+const CURVE_FUTURE = 60;   // 未来预测天数
+
+/* 每章的「复习锚点」：每次真实复习的时刻 + 当次算法给出的稳定度（天）。
+   锚点之间按 R(t)=e^(−t/S) 自然衰减，到复习时刻重新回到 1 —— 这些锚点就是曲线的数据来源 */
+function recAnchors(n, e) {
+  const today = ymdLocal(new Date());
+  const L = recLogEnsure();
+  const p = String(n) + '|';
+  const out = [];
+  Object.keys(L).forEach(function (k) {
+    if (k.indexOf(p) !== 0) return;
+    const ts = Number(k.slice(p.length)) || 0;
+    if (!ts) return;
+    const v = L[k];
+    if (!v || typeof v !== 'object') return;
+    const d = ymdLocal(new Date(ts));
+    out.push({ g: dayGap(today, d), ts: ts, S: recSPost(v.s, v.i), kind: v.k === 'hard' ? 'hard' : 'ok', st: Number(v.s) });
+  });
+  out.sort(function (a, b) { return a.ts - b.ts; });
+  let logged = out.length;
+  if (e && e.last) {
+    const g = dayGap(today, e.last);
+    const le = out.length ? out[out.length - 1] : null;
+    if (le && le.g === g && le.kind === (e.lastK === 'hard' ? 'hard' : 'ok')) {
+      le.S = recSPost(e.st, e.iv);          // 同一次复习：以当前排期状态为准
+    } else {
+      out.push({ g: g, ts: Math.max(Number(e.u) || 0, Date.now()) + 0.5, S: recSPost(e.st, e.iv), kind: e.lastK === 'hard' ? 'hard' : 'ok', st: e.st });
+    }
+  }
+  out.sort(function (a, b) { return (a.g - b.g) || (a.ts - b.ts); });
+  out.logged = logged;
+  return out;
+}
+function recCurveChapter(n, PAST, FUT) {
+  const today = ymdLocal(new Date());
+  const e = recEnsure()[String(n)];
+  const learn = !!(e && e.last);
+  const past = new Array(PAST + 1).fill(null);   // past[i] ↔ 相对今天 offset = i - PAST（负数=过去）
+  const plan = new Array(FUT + 1).fill(null);    // 按排期按时复习
+  const no = new Array(FUT + 1).fill(null);      // 从今往后一直不复习
+  let S0 = 0, nowR = null, logged = 0;
+  if (learn) {
+    const anchors = recAnchors(n, e);
+    logged = anchors.logged || 0;
+    for (let i = 0; i <= PAST; i++) {
+      const g = i - PAST;
+      let use = null;
+      for (let j = 0; j < anchors.length; j++) if (anchors[j].g <= g) use = anchors[j];
+      if (use) past[i] = recRet(g - use.g, use.S);
+    }
+    S0 = recSPost(e.st, e.iv);
+    const lastD = -Math.max(0, dayGap(e.last, today));   // ≤ 0
+    nowR = recRet(-lastD, S0);
+    for (let d = 0; d <= FUT; d++) no[d] = recRet(d - lastD, S0);
+    /* 往前推演：到期那天按一次「全部背完 · 已背诵完」推进（和按钮同一套 recNext 规则），其余日子按 R=e^(−t/S) 衰减 */
+    let st = e.st, iv = e.iv, hard = e.hard, S = S0, pLast = lastD;
+    let due = /^\d{4}-\d{2}-\d{2}$/.test(String(e.due || '')) ? e.due : addDays(e.last, iv);
+    let next = Math.max(0, dayGap(today, due));
+    for (let d = 0; d <= FUT; d++) {
+      plan[d] = recRet(d - pLast, S);
+      if (d === next) {
+        const nx = recNext({ st: st, hard: hard, iv: iv, lapses: 0 }, 'ok');
+        st = nx.st; hard = nx.hard; iv = nx.iv;
+        S = recSPost(st, iv);
+        pLast = d;
+        next = d + Math.max(1, iv);
+      }
+    }
+  }
+  return { n: n, learn: learn, past: past, plan: plan, no: no, nowR: nowR, S0: S0, logged: logged };
+}
+function recCurveModel(selCh, PAST, FUT) {
+  PAST = PAST == null ? CURVE_PAST : PAST;
+  FUT = FUT == null ? CURVE_FUTURE : FUT;
+  recEnsure();
+  const chs = [];
+  let wantCh = selCh == null || selCh === 'all' || selCh === '' ? null : Number(selCh);
+  for (let i = 0; i < NDATA.length; i++) {
+    const n = NDATA[i].n;
+    if (wantCh != null && n !== wantCh) continue;
+    const e = S.srs.ch[String(n)];
+    if (!e || !e.last) continue;
+    chs.push(recCurveChapter(n, PAST, FUT));
+  }
+  const out = { sel: wantCh == null ? 'all' : String(wantCh), n: chs.length, past: [], plan: [], no: [], nowR: null, avgS: 0, logged: 0, S0: [] };
+  if (!chs.length) return out;
+  for (let i = 0; i <= PAST; i++) {
+    let s = 0, c = 0;
+    chs.forEach(function (x) { const v = x.past[i]; if (v != null) { s += v; c++; } });
+    out.past.push(c ? s / c : null);
+  }
+  for (let d = 0; d <= FUT; d++) {
+    let sp = 0, sn = 0, ss = 0;
+    chs.forEach(function (x) { sp += x.plan[d]; sn += x.no[d]; ss += x.S0; });
+    out.plan.push(sp / chs.length);
+    out.no.push(sn / chs.length);
+    if (d === 0) out.avgS = ss / chs.length;
+  }
+  out.nowR = out.plan[0];
+  chs.forEach(function (x) { out.logged += x.logged; out.S0.push(x.S0); });
+  return out;
+}
+function recCurveSVG(mdl) {
+  const W = 340, H = 220, L = 34, R = 22, T = 12, B = 28;
+  const PAST = mdl.past.length - 1, FUT = mdl.plan.length - 1;
+  const gMin = -PAST, gMax = FUT;
+  const plotW = W - L - R, plotH = H - T - B;
+  const X = function (g) { return L + (g - gMin) / (gMax - gMin) * plotW; };
+  const Y = function (v) { return T + (1 - v) * plotH; };
+  const r1 = function (n) { return Math.round(n * 10) / 10; };
+  let s = '<svg class="rcv-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="遗忘曲线：过去真实复盘轨迹与未来按计划复习预测">';
+  [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
+    s += '<line class="rcv-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + r1(Y(v)) + '" y2="' + r1(Y(v)) + '"/>';
+  });
+  [[1, '100%'], [0.5, '50%'], [0, '0']].forEach(function (it) {
+    s += '<text class="rcv-ylab" x="' + (L - 5) + '" y="' + r1(Y(it[0]) + 3) + '">' + it[1] + '</text>';
+  });
+  s += '<line class="rcv-axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + r1(Y(0)) + '" y2="' + r1(Y(0)) + '"/>';
+  [[-PAST, '-' + PAST + '天'], [-7, '-7天'], [0, '今天'], [14, '+14天'], [30, '+30天'], [FUT, '+' + FUT + '天']].forEach(function (it) {
+    const xx = r1(X(it[0]));
+    s += '<line class="rcv-axis" x1="' + xx + '" x2="' + xx + '" y1="' + r1(Y(0)) + '" y2="' + r1(Y(0) + 4) + '"/>';
+    s += '<text class="rcv-tick' + (it[0] === 0 ? ' rcv-tick-now' : '') + '" x="' + xx + '" y="' + (H - 9) + '" text-anchor="middle">' + it[1] + '</text>';
+  });
+  s += '<line class="rcv-today" x1="' + r1(X(0)) + '" x2="' + r1(X(0)) + '" y1="' + T + '" y2="' + r1(Y(0)) + '"/>';
+  const poly = function (pts) {
+    let d = '';
+    for (let i = 0; i < pts.length; i++) d += (i ? 'L' : 'M') + r1(X(pts[i][0])) + ' ' + r1(Y(pts[i][1]));
+    return d;
+  };
+  const area = function (pts) {
+    if (pts.length < 2) return '';
+    let d = 'M' + r1(X(pts[0][0])) + ' ' + r1(Y(0));
+    for (let i = 0; i < pts.length; i++) d += 'L' + r1(X(pts[i][0])) + ' ' + r1(Y(pts[i][1]));
+    d += 'L' + r1(X(pts[pts.length - 1][0])) + ' ' + r1(Y(0)) + 'Z';
+    return d;
+  };
+  /* 一直不复习（虚线）：从当前位置连续衰减 */
+  const noPts = [];
+  for (let d = 0; d <= FUT; d++) noPts.push([d, mdl.no[d]]);
+  s += '<path class="rcv-line-no" d="' + poly(noPts) + '"/>';
+  /* 按排期复习（实线）：到期日跳回、随后以更大的 S 缓慢衰减 */
+  const planPts = [];
+  for (let d = 0; d <= FUT; d++) planPts.push([d, mdl.plan[d]]);
+  s += '<path class="rcv-fill-plan" d="' + area(planPts) + '"/>';
+  s += '<path class="rcv-line-plan" d="' + poly(planPts) + '"/>';
+  /* 过去真实轨迹（实线）：由复习日志里的锚点算出的实际保持率 */
+  const pastPts = [];
+  for (let g = -PAST; g <= 0; g++) { const v = mdl.past[g + PAST]; if (v != null) pastPts.push([g, v]); }
+  if (pastPts.length >= 2) {
+    s += '<path class="rcv-fill-past" d="' + area(pastPts) + '"/>';
+    s += '<path class="rcv-line-past" d="' + poly(pastPts) + '"/>';
+  }
+  const nx = r1(X(0)), ny = r1(Y(mdl.nowR));
+  s += '<circle class="rcv-dot" cx="' + nx + '" cy="' + ny + '" r="3.6"/>';
+  const ly = mdl.nowR > 0.86 ? ny + 13 : ny - 7;
+  s += '<text class="rcv-dot-t" x="' + r1(X(0) + 7) + '" y="' + r1(ly) + '">现在 ' + Math.round(mdl.nowR * 100) + '%</text>';
+  s += '</svg>';
+  return s;
+}
+function recCurveRender() {
+  const card = $('#recCurveCard'); if (!card) return;
+  recEnsure();
+  const learned = [];
+  for (let i = 0; i < NDATA.length; i++) {
+    const e = S.srs.ch[String(NDATA[i].n)];
+    if (e && e.last) learned.push(NDATA[i].n);
+  }
+  let sel = rcCurveSel || 'all';
+  if (sel !== 'all' && learned.indexOf(Number(sel)) < 0) { rcCurveSel = sel = 'all'; }
+  const tabs = $('#recCurveTabs');
+  if (tabs) {
+    if (!learned.length) { tabs.hidden = true; tabs.innerHTML = ''; }
+    else {
+      tabs.hidden = false;
+      let th = '<button class="rcv-tab' + (sel === 'all' ? ' is-on' : '') + '" type="button" data-rcv="all">整体（' + learned.length + ' 章）</button>';
+      learned.forEach(function (n) {
+        th += '<button class="rcv-tab' + (String(n) === String(sel) ? ' is-on' : '') + '" type="button" data-rcv="' + n + '">第 ' + n + ' 章</button>';
+      });
+      tabs.innerHTML = th;
+    }
+  }
+  const nowEl = $('#recCurveNow'), stEl = $('#recCurveStats'), box = $('#recCurveBox'), lg = $('#recCurveLegend'), tp = $('#recCurveTip');
+  const mdl = recCurveModel(sel);
+  if (!mdl.n) {
+    if (nowEl) nowEl.textContent = '暂无数据';
+    if (stEl) stEl.innerHTML = '';
+    if (lg) lg.innerHTML = '';
+    if (box) box.innerHTML = '<div class="rcv-empty">还没有可画曲线的背诵记录。<br>点下方任意章节的「全部背完 · 已背诵完」或「几个不熟」，这里就会按你的背诵算法把遗忘曲线算出来。</div>';
+    if (tp) tp.textContent = '';
+    return;
+  }
+  const pct = function (v) { return Math.round(Math.max(0, Math.min(1, v)) * 100); };
+  const n7 = Math.min(7, mdl.plan.length - 1), n30 = Math.min(30, mdl.plan.length - 1);
+  if (nowEl) nowEl.textContent = '现在保持率 ' + pct(mdl.nowR) + '%';
+  if (stEl) stEl.innerHTML =
+    '<div class="rcv-stat"><span>现在可提取率 R</span><b>' + pct(mdl.nowR) + '<em>%</em></b></div>'
+    + '<div class="rcv-stat"><span>平均稳定度 S</span><b>' + (Math.round(mdl.avgS * 10) / 10) + '<em>天</em></b></div>'
+    + '<div class="rcv-stat is-plan"><span>按计划 +7 天</span><b>' + pct(mdl.plan[n7]) + '<em>%</em></b></div>'
+    + '<div class="rcv-stat is-no"><span>不复习 +7 天</span><b>' + pct(mdl.no[n7]) + '<em>%</em></b></div>';
+  if (lg) lg.innerHTML = '<span><i></i>实际轨迹 · 过去 ' + CURVE_PAST + ' 天</span><span><i class="is-plan"></i>按排期复习 · 未来 ' + CURVE_FUTURE + ' 天</span><span><i class="is-no"></i>一直不复习</span>';
+  if (box) box.innerHTML = recCurveSVG(mdl);
+  if (tp) {
+    let t = '曲线是按算法的记忆模型 <b>R(t) = e<sup>−t/S</sup></b> 逐日算出来的（S = 该次复习后算法给出的稳定度，也就是阶段间隔）：按「全部背完」升一阶、间隔拉长、曲线更平；按「几个不熟」退两阶、间隔打六折、曲线变陡；到期日按排期复习曲线就回升。';
+    t += ' 照现在的排期，+30 天平均可提取率约 <b>' + pct(mdl.plan[n30]) + '%</b>；若一直不复习会掉到 <b>' + pct(mdl.no[n30]) + '%</b>。';
+    if (!mdl.logged) t += ' 本版之前的历史复习没有逐次记录，过去只从最后一次复习日起画；之后每次背诵都会自动记入曲线。';
+    else t += ' 已记录 <b>' + mdl.logged + '</b> 次真实复习（双端同步）。';
+    tp.innerHTML = t;
+  }
 }
 function noteInner(c) {
   const sig = recMarkSig(c.n);
@@ -3122,6 +3425,7 @@ function rcRender() {
     ah += '<li><b>下次复习日期</b> = 今天 + 当前阶段间隔；不熟则退阶、当天（首阶）或按 0.6 倍间隔重排。</li>';
     al.innerHTML = ah;
   }
+  recCurveRender();
 }
 function rcOpenOnly(n) {
   rcOpen = {};
@@ -3216,6 +3520,13 @@ function rcInit() {
   });
   const ca = $('#recCollapseAll');
   if (ca) ca.addEventListener('click', function () { rcOpen = {}; rcRender(); });
+  const cvc = $('#recCurveCard');
+  if (cvc) cvc.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-rcv]'); if (!b) return;
+    const v = b.getAttribute('data-rcv');
+    rcCurveSel = v === 'all' ? 'all' : String(Number(v));
+    recCurveRender();
+  });
   const mt = $('#recSumCard');
   if (mt) mt.addEventListener('click', function (e) {
     const b = e.target.closest('[data-go]'); if (!b) return;
@@ -3452,6 +3763,20 @@ function mergeState(a, b) {
     });
   });
   out.recMarks = rm;
+
+  /* 复习日志（遗忘曲线的真实复习轨迹）：并集；清空时间戳之前的作废；同一 key 两端记录一致，保留先到的一份 */
+  const lg = {};
+  [objOf(A.recLog), objOf(b.recLog)].forEach(function (o) {
+    Object.keys(o).forEach(function (k) {
+      const bar = k.indexOf('|');
+      if (bar <= 0) return;
+      const ts = numPos(k.slice(bar + 1));
+      const v = objOf(o[k]);
+      if (!ts || (since && ts < since)) return;
+      if (!lg[k]) lg[k] = { k: v.k === 'hard' ? 'hard' : 'ok', s: Math.max(-1, Math.min(8, Math.round(Number(v.s) || 0))), i: Math.max(0, Math.round(Number(v.i) || 0)) };
+    });
+  });
+  out.recLog = lg;
 
   /* AI 配置与讲解缓存：配置按保存时间新的胜出；缓存按题取更新的，超上限裁剪 */
   const aA = objOf(A.ai), aB = objOf(b.ai);
@@ -3973,6 +4298,13 @@ window.__yishu = {
   rec: function (n) { recEnsure(); return S.srs.ch[String(n)]; },
   ivs: IVS.slice(),
   marks: { total: recMarkTotal, count: recMarkCount, toggle: recMarkToggle, clear: recMarkClear },
+  curve: {
+    model: function (sel, past, fut) { return recCurveModel(sel == null ? 'all' : sel, past, fut); },
+    next: recNext, ret: recRet, spost: recSPost, anchors: function (n) { recEnsure(); return recAnchors(n, S.srs.ch[String(n)]); },
+    log: function () { return recLogEnsure(); },
+    render: recCurveRender,
+    sel: function () { return rcCurveSel; }
+  },
   merge: mergeState,
   syncNow: syncNow,
   syncTest: syncTest,

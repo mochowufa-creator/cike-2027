@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.01.2148",
-  "version": "1.0.6",
-  "notes": "背诵新增「没背熟」划线：展开任意章节点「划线标记」，点段落即可划出没背熟的句子（波浪下划线+荧光底色+「没背熟」角标），再点取消；背诵页顶部会提醒还有几处划线的没背熟并可一键直达，遮罩背诵时划线角标仍然可见；划线支持双端同步，随清空一并清除。",
+  "ver": "2027.01.01.2203",
+  "version": "1.0.7",
+  "notes": "背诵新增「遗忘曲线」：按 SRS 算法 R(t)=e^(−t/S) 与真实复习日志实时计算（不是示意图）。整体/单章切换，过去 14 天实际轨迹 + 未来 60 天按排期复习对比一直不复习，显示现在 R、稳定度 S 与 +7 天 / +30 天预测；复习日志随双端同步，清空一并清除。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"

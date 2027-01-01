@@ -7,21 +7,22 @@
 
 | 平台 | 版本 | 下载地址 |
 |---|---|---|
-| 安卓手机 | 1.0.6 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
-| Windows 安装版 | 1.0.4 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.6/cike-2027-windows-setup.exe) |
-| Windows 绿色版（免安装） | 1.0.4 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.6/cike-2027-windows-portable.exe) |
-| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.01.2148 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
+| 安卓手机 | 1.0.7 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
+| Windows 安装版 | 1.0.5 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.7/cike-2027-windows-setup.exe) |
+| Windows 绿色版（免安装） | 1.0.5 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.7/cike-2027-windows-portable.exe) |
+| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.01.2203 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
 
-> 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.6）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
+> 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.7）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
 
 ## 功能
 
 - **答题**：历年真题 **673** 道（2014–2026 年，13 届原卷）+ **章节题库 622 道（12 章）**，覆盖单选、多选、填空、名词解释、简答、论述六种题型；选「章节题库」后可按 **第 1–12 章** 与题型筛选。提交即公布答案：单选 / 多选 / 填空自动判分，主观题对照参考答案自评；错题本自动收集，可看答案、重做、移出。
 - **背诵**：12 章教材笔记，艾宾浩斯 / SRS 间隔复习；每章「全部背完」「几个不熟」自动算出下次复习日期；支持遮罩回忆自测。
-- **没背熟划线（新）**：展开任意章节点「划线标记」，点段落即可划出没背熟的句子（波浪下划线 + 荧光底色 + 「没背熟」角标），再点一次取消；背诵页顶部会提醒「还有 N 处划线的没背熟」并可一键直达，遮罩背诵时划线角标仍然可见，侧栏「记忆状态」也有计数。
+- **遗忘曲线（新）**：背诵页实时画出你的遗忘曲线，不是示意图——按背诵算法的记忆模型 R(t)=e^(−t/S) 和你每次点「全部背完 / 几个不熟」记下的真实复习日志逐日计算。可看「整体」或单章：过去 14 天实际轨迹、未来 60 天按排期复习（到期跳回再随更长的稳定度缓慢衰减）与一直不复习的衰减对比；顶部实时显示现在可提取率 R、平均稳定度 S、按计划 / 不复习 +7 天预测，遮罩背诵和划线照旧可用。
+- **没背熟划线**：展开任意章节点「划线标记」，点段落即可划出没背熟的句子（波浪下划线 + 荧光底色 + 「没背熟」角标），再点一次取消；背诵页顶部会提醒「还有 N 处划线的没背熟」并可一键直达，遮罩背诵时划线角标仍然可见，侧栏「记忆状态」也有计数。
 - **AI 错题讲解**：设置里填 OpenAI 兼容接口 + API Key（智谱 glm-4-flash 有免费档；通义千问选阿里云百炼预设、模型用 qwen-flash 或 qwen-plus），错题本和答错的题一键「AI 讲解」：考点 → 为什么对 → 错在哪 → 记忆口诀；讲解缓存、离线可回看、随双端同步。手机连电脑时由电脑转发，独立使用时直连。
 - **累计做题数**：「一共做了 N 题」在答题页筛选条下方、答题统计卡、此刻页统计卡三处显示，双端按设备分别计数再求和，不会互相覆盖。
-- **双端同步**：电脑软件打开即启动内置同步服务；手机 App 自动在局域网发现电脑（UDP 广播），记录、错题、作答、背诵进度、没背熟划线、做题数双向同步（并集合并；删除 / 清空用墓碑同步，不会回灌）。
+- **双端同步**：电脑软件打开即启动内置同步服务；手机 App 自动在局域网发现电脑（UDP 广播），记录、错题、作答、背诵进度、没背熟划线、复习日志（曲线）、做题数双向同步（并集合并；删除 / 清空用墓碑同步，不会回灌）。
 - **更新通知**：电脑端页面更新后，手机 App 顶部常驻横幅「发现新版本 · 立即更新 / 稍后」；设置页「版本与更新」也走 GitHub `update.json` 检查。
 - **离线可用**：所有数据存在本机（浏览器 localStorage / 安卓 App 本地 / 电脑软件 `%APPDATA%\此刻2027`），不依赖外网。
 
@@ -46,10 +47,11 @@
 
 | 组件 | 版本 |
 |---|---|
-| 页面 `APP_BUILD` | `2027.01.01.2148` |
-| 安卓 App | `1.0.6`（versionCode 7，约 456 KB） |
-| Windows 桌面 | `1.0.4`（Electron 33，绿色版 / 安装版各约 75 MB） |
+| 页面 `APP_BUILD` | `2027.01.01.2203` |
+| 安卓 App | `1.0.7`（versionCode 8，约 456 KB） |
+| Windows 桌面 | `1.0.5`（Electron 33，绿色版 / 安装版各约 75 MB） |
 
+- **2027-01-01（五）**：背诵新增「遗忘曲线」：按 SRS 算法 R(t)=e^(−t/S) 与真实复习日志计算，过去实际轨迹 + 未来按排期 / 不复习对比，整体与单章可切换，数据随双端同步。
 - **2027-01-01（四）**：背诵新增「没背熟」划线标记与背诵提醒（划线段落荧光波浪线 + 角标，遮罩时角标仍可见，顶部提醒条一键直达，双端同步）。
 - **2027-01-01（三）**：通义千问预设改走阿里云百炼、默认模型 qwen-flash（qwen-turbo 部分账号不存在）。
 - **2027-01-01（二）**：新增 AI 错题讲解（OpenAI 兼容接口，电脑转发 / 直连均可，讲解缓存随双端同步）。
