@@ -1,0 +1,8 @@
+{
+  "ver": "2027.01.01.1104",
+  "version": "1.0.5",
+  "notes": "新增 AI 错题讲解：设置里填 OpenAI 兼容接口与 API Key（智谱 / DeepSeek / 通义千问·百炼 / Kimi 预设，通义预设模型已修正为 qwen-flash）后，错题本和答错的题可一键让 AI 讲考点、错因和记忆口诀；讲解缓存并随双端同步。",
+  "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
+  "web": "https://github.com/mochowufa-creator/cike-2027",
+  "repo": "https://github.com/mochowufa-creator/cike-2027"
+}
