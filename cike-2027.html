@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#faf9f5">
-<meta name="app-build" content="2027.01.01.1104">
+<meta name="app-build" content="2027.01.01.2148">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="此刻 · 倒计时与每日记录（离线单文件）">
@@ -982,6 +982,18 @@ html[data-theme="dark"] .wb__ans{background:rgba(255,255,255,.04)}
 .rec-due__chip.is-late{background:var(--crimson-soft);color:var(--crimson);border-color:rgba(181,51,51,.25)}
 .rec-due__chip b{font-weight:700}
 .rec-due__none{font-size:12px;color:var(--ink-3);margin-top:8px}
+/* 背诵页：没背熟划线的提醒条 + 章节工具条 */
+.rec-mk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding:9px 11px;border-radius:13px;
+  background:var(--amber-soft);border:1px dashed rgba(217,119,6,.42)}
+.rec-mk[hidden]{display:none!important}
+.rec-mk__t{font-size:12px;line-height:1.65;color:var(--amber-deep);font-weight:600}
+.rec-mk__t b{font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.rec-mk__chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;
+  font-size:12px;font-weight:700;color:var(--amber-deep);background:rgba(255,255,255,.72);border:1px solid rgba(217,119,6,.36)}
+html[data-theme="dark"] .rec-mk__chip{background:rgba(255,255,255,.07)}
+.qbadge--mark{background:var(--amber-soft);border-color:rgba(217,119,6,.4);color:var(--amber-deep);font-weight:700}
+.chapbody__btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chapbody__btns .btn--mini.is-on{background:var(--amber-soft);border-color:rgba(217,119,6,.45);color:var(--amber-deep)}
 .chap{padding:0;overflow:hidden}
 .chap__head{display:flex;align-items:flex-start;gap:10px;padding:16px 17px 14px}
 .chap__no{
@@ -1020,6 +1032,26 @@ html[data-theme="dark"] .wb__ans{background:rgba(255,255,255,.04)}
 .note-p{font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:0 0 7px;border-radius:6px;transition:filter .25s,background .25s,color .25s}
 .note.is-masked .note-p{filter:blur(5px);cursor:pointer;user-select:none;background:rgba(120,96,72,.05)}
 .note.is-masked .note-p.is-seen{filter:none;background:transparent;cursor:default;user-select:text}
+/* 没背熟划线：点击段落标出 / 取消，波浪下划线 + 荧光底色 + 「没背熟」角标；遮罩时角标仍可见 */
+.note-pw{position:relative}
+.note-pw.is-mark>.note-p{
+  background:linear-gradient(transparent 60%, rgba(240,196,80,.34) 60%);
+  box-shadow:inset 3px 0 0 var(--amber);
+  padding:3px 8px 3px 10px;margin-left:-2px;color:var(--ink);
+  text-decoration:underline wavy rgba(217,119,87,.8);
+  text-decoration-skip-ink:none;text-underline-offset:4px;
+}
+html[data-theme="dark"] .note-pw.is-mark>.note-p{background:linear-gradient(transparent 60%, rgba(230,166,60,.26) 60%)}
+.mkflag{
+  float:right;margin:2px 0 2px 8px;padding:0 7px;height:18px;line-height:16px;border-radius:99px;
+  font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--amber-deep);
+  background:var(--amber-soft);border:1px solid rgba(217,119,6,.42);white-space:nowrap;
+}
+.note.is-markmode .note-pw{cursor:pointer}
+.note.is-markmode .note-pw:hover>.note-p{background:rgba(232,181,60,.14)}
+.note.is-markmode .note-pw:not(.is-mark)>.note-p{outline:1px dashed rgba(217,119,6,.35);outline-offset:1px}
+.note.is-masked .note-pw.is-mark>.note-p{background:rgba(240,196,80,.16)}
+.note.is-masked .note-pw.is-mark>.note-p.is-seen{background:linear-gradient(transparent 60%, rgba(240,196,80,.34) 60%)}
 .rec-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .rec-cta .btn{flex:1 1 132px;min-height:40px;padding:0 12px;font-size:13px}
 .rec-cta small{flex:1 1 100%;font-size:10.5px;color:var(--ink-4);line-height:1.6}
@@ -1355,6 +1387,7 @@ html[data-theme="dark"] .author__gh{background:rgba(255,255,255,.05)}
             <div class="rec-sum__big"><b id="recDueNum">0</b><span>章 今天该复习</span></div>
             <div class="rec-sum__sub" id="recSumSub">—</div>
             <div class="rec-due" id="recDueChips"></div>
+            <div class="rec-mk" id="recMarkBar" hidden></div>
             <div class="rec-cta">
               <button class="btn btn--primary" id="recDueStart" type="button">开始今日复习</button>
               <button class="btn" id="recCollapseAll" type="button">收起全部</button>
@@ -1627,6 +1660,7 @@ function freshState() {
     meta: { at: 0 },
     quiz: { wrong: {}, wrongDel: {}, done: {}, stat: { n: 0, ok: 0, d: {} }, filter: { y: 'all', t: 'all', mode: 'run' }, cur: '' },
     srs: { ch: {} },
+    recMarks: {},
     sync: { code: '', base: '', did: '', pushed: 0, at: 0 },
     ai: { on: true, url: '', key: '', model: '', at: 0 },
     aiCache: {}
@@ -1660,6 +1694,7 @@ function normalize(o) {
   d.logsDel = (o.logsDel && typeof o.logsDel === 'object') ? o.logsDel : {};
   if (o.quiz && typeof o.quiz === 'object') d.quiz = o.quiz;
   if (o.srs && typeof o.srs === 'object') d.srs = o.srs;
+  if (o.recMarks && typeof o.recMarks === 'object') d.recMarks = o.recMarks;
   if (o.sync && typeof o.sync === 'object') d.sync = o.sync;
   if (o.ai && typeof o.ai === 'object') d.ai = o.ai;
   if (o.aiCache && typeof o.aiCache === 'object') d.aiCache = o.aiCache;
@@ -2279,7 +2314,7 @@ function bind() {
 /* ============================================================================
    10 · 答题区（历年真题 2014–2026）· 错题本 · 即时公布答案
    ============================================================================ */
-const APP_BUILD = '2027.01.01.1104';
+const APP_BUILD = '2027.01.01.2148';
 const QDATA = (function () { try { return JSON.parse($('#quizData').textContent || '[]'); } catch (e) { return []; } })();
 const NDATA = (function () { try { return JSON.parse($('#notesData').textContent || '[]'); } catch (e) { return []; } })();
 const CHDATA = (function () { try { return JSON.parse($('#chapterData').textContent || '[]'); } catch (e) { return []; } })();
@@ -2844,7 +2879,28 @@ const REC_THEORY = [
 const noteCache = {};
 let rcOpen = {};
 let rcMask = {};
+let rcMarkMode = {};
+/* 没背熟的划线：S.recMarks["章节:块序号"] = 时间戳（正数=划了线；负数=取消划线的时间戳，用作同步墓碑） */
+function recMarksEnsure() { if (!S.recMarks || typeof S.recMarks !== 'object') S.recMarks = {}; return S.recMarks; }
+function recMarkKey(n, i) { return String(n) + ':' + String(i); }
+function recMarked(n, i) { const m = recMarksEnsure(); return Number(m[recMarkKey(n, i)]) > 0; }
+function recMarkCount(n) { const m = recMarksEnsure(); const p = String(n) + ':'; let c = 0; Object.keys(m).forEach(function (k) { if (k.indexOf(p) === 0 && Number(m[k]) > 0) c++; }); return c; }
+function recMarkTotal() { const m = recMarksEnsure(); let c = 0; Object.keys(m).forEach(function (k) { if (Number(m[k]) > 0) c++; }); return c; }
+function recMarkSig(n) { const m = recMarksEnsure(); const p = String(n) + ':'; return Object.keys(m).filter(function (k) { return k.indexOf(p) === 0 && Number(m[k]) > 0; }).sort().join(','); }
+function recMarkToggle(n, i) {
+  const m = recMarksEnsure(); const k = recMarkKey(n, i); const on = Number(m[k]) > 0;
+  m[k] = on ? -Date.now() : Date.now();
+  save();
+  return !on;
+}
+function recMarkClear(n) {
+  const m = recMarksEnsure(); const p = String(n) + ':'; let any = false;
+  Object.keys(m).forEach(function (k) { if (k.indexOf(p) === 0 && Number(m[k]) > 0) { m[k] = -Date.now(); any = true; } });
+  if (any) save();
+  return any;
+}
 function recEnsure() {
+  recMarksEnsure();
   if (!S.srs || typeof S.srs !== 'object') S.srs = {};
   if (!S.srs.ch || typeof S.srs.ch !== 'object') S.srs.ch = {};
   for (let i = 0; i < NDATA.length; i++) {
@@ -2864,7 +2920,7 @@ function recEnsure() {
   }
   return S.srs.ch;
 }
-function recReset() { if (S.srs) S.srs.ch = {}; rcOpen = {}; rcMask = {}; }
+function recReset() { if (S.srs) S.srs.ch = {}; S.recMarks = {}; rcOpen = {}; rcMask = {}; rcMarkMode = {}; }
 
 function recGrade(n, kind) {
   recEnsure();
@@ -2907,20 +2963,28 @@ function recStab(e) {
   return { s: Sd, r: r, t: t };
 }
 function noteInner(c) {
-  if (noteCache[c.n]) return noteCache[c.n];
+  const sig = recMarkSig(c.n);
+  const hit = noteCache[c.n];
+  if (hit && hit.sig === sig) return hit.html;
+  const mkMap = recMarksEnsure();
   let h = '';
   for (let i = 0; i < c.blocks.length; i++) {
     const b = c.blocks[i];
     if (b.t === 'h2') h += '<div class="note-h2">' + esc(b.x) + '</div>';
     else if (b.t === 'h3') h += '<div class="note-h3">' + esc(b.x) + '</div>';
     else if (b.t === 'h4') h += '<div class="note-h4">' + esc(b.x) + '</div>';
-    else h += '<p class="note-p">' + esc(b.x) + '</p>';
+    else {
+      const mk = Number(mkMap[recMarkKey(c.n, i)]) > 0;
+      h += '<div class="note-pw' + (mk ? ' is-mark' : '') + '" data-pi="' + i + '">'
+        + (mk ? '<span class="mkflag">没背熟</span>' : '')
+        + '<p class="note-p' + (mk ? ' is-mark' : '') + '">' + esc(b.x) + '</p></div>';
+    }
   }
-  noteCache[c.n] = h;
+  noteCache[c.n] = { sig: sig, html: h };
   return h;
 }
 function noteHTML(c) {
-  return '<div class="note' + (rcMask[c.n] ? ' is-masked' : '') + '" data-note="' + c.n + '">' + noteInner(c) + '</div>';
+  return '<div class="note' + (rcMask[c.n] ? ' is-masked' : '') + (rcMarkMode[c.n] && !rcMask[c.n] ? ' is-markmode' : '') + '" data-note="' + c.n + '">' + noteInner(c) + '</div>';
 }
 function chapParas(c) { let n = 0; for (let i = 0; i < c.blocks.length; i++) if (c.blocks[i].t === 'p') n++; return n; }
 
@@ -2929,6 +2993,8 @@ function chapCardHTML(c, e, today) {
   const st = recStab(e);
   const opened = !!rcOpen[c.n];
   const masked = !!rcMask[c.n];
+  const markMode = !!rcMarkMode[c.n] && !masked;
+  const mkN = recMarkCount(c.n);
   let badges = '';
   if (!e.last) badges += '<span class="qbadge qbadge--new">新章节</span>';
   else if (info.late || info.g === 0) badges += '<span class="qbadge qbadge--due">' + (info.late ? '已逾期 ' + (-info.g) + ' 天' : '今天到期') + '</span>';
@@ -2936,6 +3002,7 @@ function chapCardHTML(c, e, today) {
   if (e.lastK === 'hard') badges += '<span class="qbadge qbadge--hard">上次不熟</span>';
   if (e.st >= 6) badges += '<span class="qbadge qbadge--ok">长期记忆</span>';
   badges += '<span class="qbadge">' + (e.last ? '第 ' + (e.st + 1) + ' 阶' : '未开始') + '</span><span class="qbadge">' + chapParas(c) + ' 个要点</span>';
+  if (mkN) badges += '<span class="qbadge qbadge--mark">没背熟划线 ' + mkN + ' 处</span>';
 
   let sub = '';
   if (e.last) {
@@ -2959,8 +3026,12 @@ function chapCardHTML(c, e, today) {
     + '<button class="btn btn--amber" type="button" data-act="hard">几个不熟</button>'
     + '</div>'
     + '<div class="chapbody">'
-    + '<div class="chapbody__bar"><span class="qztip">' + (masked ? '遮罩回忆中：点一段看一段，先自己想' : '展开后可以开启「遮罩回忆」自测') + '</span>'
-    + '<button class="btn btn--mini" type="button" data-act="mask">' + (masked ? '关闭遮罩' : '开启遮罩') + '</button></div>'
+    + '<div class="chapbody__bar"><span class="qztip">' + (markMode ? '划线模式：点段落标出「没背熟」，再点一次取消' : (masked ? '遮罩回忆中：点一段看一段，先自己想' : '展开后可开启「遮罩回忆」自测，也可「划线标记」标出没背熟的段落')) + (mkN ? ' · 没背熟 ' + mkN + ' 处' : '') + '</span>'
+    + '<span class="chapbody__btns">'
+    + '<button class="btn btn--mini' + (markMode ? ' is-on' : '') + '" type="button" data-act="mark">' + (markMode ? '完成划线' : '划线标记') + '</button>'
+    + (mkN ? '<button class="btn btn--mini" type="button" data-act="markclear">清除划线</button>' : '')
+    + '<button class="btn btn--mini" type="button" data-act="mask">' + (masked ? '关闭遮罩' : '开启遮罩') + '</button>'
+    + '</span></div>'
     + (opened ? noteHTML(c) : '')
     + '<div class="rec-cta">'
     + '<button class="btn btn--sage" type="button" data-act="ok">全部背完了</button>'
@@ -2985,10 +3056,24 @@ function rcRender() {
     if (g <= 0) dueList.push({ n: c.n, g: g });
   }
   dueList.sort(function (a, b) { return a.g - b.g; });
+  const mkTotal = recMarkTotal();
   const dEl = $('#recDueNum'); if (dEl) dEl.textContent = String(dueList.length);
   const sEl = $('#recSumSub');
   if (sEl) sEl.textContent = '共 ' + NDATA.length + ' 章 · 已开始背 ' + learned + ' 章 · 还没开始 ' + newList.length + ' 章 · 累计复习 ' + reps + ' 次（不熟 ' + lapses + ' 次）';
   const tEl = $('#recToday'); if (tEl) tEl.textContent = fmtDot(today) + ' · ' + WEEK_CN[new Date().getDay()];
+  const mkBar = $('#recMarkBar');
+  if (mkBar) {
+    if (!mkTotal) { mkBar.hidden = true; mkBar.innerHTML = ''; }
+    else {
+      mkBar.hidden = false;
+      const mkParts = [];
+      for (let i = 0; i < NDATA.length; i++) {
+        const mc = recMarkCount(NDATA[i].n);
+        if (mc) mkParts.push('<button class="rec-mk__chip" type="button" data-go="' + NDATA[i].n + '" data-mk="1">第 ' + NDATA[i].n + ' 章 · ' + mc + ' 处</button>');
+      }
+      mkBar.innerHTML = '<span class="rec-mk__t">还有 <b>' + mkTotal + '</b> 处划线的「没背熟」，背诵时先攻它们：</span>' + mkParts.join('');
+    }
+  }
   const chips = $('#recDueChips');
   if (chips) {
     if (!dueList.length) {
@@ -3013,14 +3098,17 @@ function rcRender() {
       '<div class="qstat"><span>已背完</span><b>' + learned + '<em>/ ' + NDATA.length + ' 章</em></b></div>'
       + '<div class="qstat"><span>今天该复习</span><b>' + dueList.length + '<em>章</em></b></div>'
       + '<div class="qstat"><span>最高阶段</span><b>' + (learned ? (maxSt + 1) : 0) + '<em>阶</em></b></div>'
-      + '<div class="qstat"><span>最长间隔</span><b>' + (learned ? Math.max(0, IVS[Math.max(0, maxSt)]) : 0) + '<em>天</em></b></div>';
+      + '<div class="qstat"><span>最长间隔</span><b>' + (learned ? Math.max(0, IVS[Math.max(0, maxSt)]) : 0) + '<em>天</em></b></div>'
+      + '<div class="qstat"><span>没背熟划线</span><b>' + mkTotal + '<em>处</em></b></div>';
   }
   const stp = $('#recStateTip');
   if (stp) {
     const dueNames = dueList.slice(0, 3).map(function (x) { return '第 ' + x.n + ' 章'; }).join('、');
-    stp.innerHTML = dueList.length
+    let tip = dueList.length
       ? '今天优先复习：<b>' + dueNames + '</b>' + (dueList.length > 3 ? ' 等' : '') + '；跨章交错复习效果最好。'
       : '今天没有到期章节：点任意章节的「全部背完」可提前复习，间隔会按原阶段继续拉长。';
+    if (mkTotal) tip = '还有 <b>' + mkTotal + '</b> 处划线的「没背熟」：上方提示条可直达，遮罩背诵时它们会带「没背熟」标记。' + tip;
+    stp.innerHTML = tip;
   }
   // 侧栏：算法说明
   const al = $('#algoList');
@@ -3050,6 +3138,19 @@ function rcAct(n, act, el) {
   if (act === 'mask') {
     rcOpen[n] = true;
     rcMask[n] = !rcMask[n];
+    if (rcMask[n]) rcMarkMode[n] = false;
+    rcRender();
+    return;
+  }
+  if (act === 'mark') {
+    rcOpen[n] = true;
+    rcMarkMode[n] = !rcMarkMode[n];
+    if (rcMarkMode[n]) rcMask[n] = false;
+    rcRender();
+    return;
+  }
+  if (act === 'markclear') {
+    if (recMarkClear(n)) toast('已清除第 ' + n + ' 章的全部划线');
     rcRender();
     return;
   }
@@ -3059,10 +3160,21 @@ function rcInit() {
   const list = $('#chapList');
   if (list) {
     list.addEventListener('click', function (e) {
-      const p = e.target.closest('.note-p');
-      if (p) {
-        const note = p.closest('.note');
-        if (note && note.classList.contains('is-masked')) { p.classList.toggle('is-seen'); e.stopPropagation(); }
+      const pw = e.target.closest('.note-pw');
+      if (pw) {
+        const note = pw.closest('.note');
+        if (!note) return;
+        if (note.classList.contains('is-markmode')) {
+          const ch = Number(note.getAttribute('data-note'));
+          const pi = Number(pw.getAttribute('data-pi'));
+          const on = recMarkToggle(ch, pi);
+          rcRender();
+          toast(on ? '已划线：这段没背熟' : '已取消划线');
+          e.stopPropagation();
+          return;
+        }
+        const p = pw.querySelector('.note-p');
+        if (p && note.classList.contains('is-masked')) { p.classList.toggle('is-seen'); e.stopPropagation(); }
         return;
       }
       const b = e.target.closest('[data-act]');
@@ -3087,19 +3199,35 @@ function rcInit() {
       if (e.last && dayGap(today, e.due) <= 0) { pick = NDATA[i].n; break; }
     }
     if (pick == null) {
+      for (let i = 0; i < NDATA.length; i++) if (recMarkCount(NDATA[i].n) > 0) { pick = NDATA[i].n; break; }
+    }
+    if (pick == null) {
       for (let i = 0; i < NDATA.length; i++) if (!S.srs.ch[String(NDATA[i].n)].last) { pick = NDATA[i].n; break; }
     }
     if (pick == null) pick = NDATA.length ? NDATA[0].n : null;
     if (pick == null) return;
-    rcOpenOnly(pick); rcMask[pick] = true; rcRender(); rcScroll(pick);
-    toast('从第 ' + pick + ' 章开始 · 已开启遮罩回忆');
+    rcOpenOnly(pick); rcMask[pick] = true; rcMarkMode[pick] = false; rcRender(); rcScroll(pick);
+    const mkc = recMarkCount(pick);
+    toast('从第 ' + pick + ' 章开始 · 已开启遮罩回忆' + (mkc ? '（划线没背熟 ' + mkc + ' 处，已标出）' : ''));
   });
   const ca = $('#recCollapseAll');
   if (ca) ca.addEventListener('click', function () { rcOpen = {}; rcRender(); });
   const mt = $('#recSumCard');
   if (mt) mt.addEventListener('click', function (e) {
     const b = e.target.closest('[data-go]'); if (!b) return;
-    const n = Number(b.getAttribute('data-go')); rcOpenOnly(n); rcRender(); rcScroll(n);
+    const n = Number(b.getAttribute('data-go')); rcOpenOnly(n);
+    const mk = b.getAttribute('data-mk') === '1';
+    if (mk) { rcMask[n] = true; rcMarkMode[n] = false; }
+    rcRender(); rcScroll(n);
+    if (mk) {
+      setTimeout(function () {
+        const fw = document.querySelector('.chap[data-ch="' + n + '"] .note-pw.is-mark');
+        if (!fw) return;
+        const top = window.scrollY + fw.getBoundingClientRect().top - 120;
+        window.scrollTo({ top: Math.max(0, top), behavior: REDUCE ? 'auto' : 'smooth' });
+        pulse(fw);
+      }, 80);
+    }
   });
 }
 function rcOnShow() { rcRender(); }
@@ -3308,6 +3436,18 @@ function mergeState(a, b) {
     });
   });
   out.srs.ch = chs;
+
+  /* 没背熟划线：正数=划线时间戳，负数=取消划线的时间戳（同步墓碑）；同一 key 取绝对值更大（更晚）的一方 */
+  const rm = {};
+  [objOf(A.recMarks), objOf(b.recMarks)].forEach(function (o) {
+    Object.keys(o).forEach(function (k) {
+      const v = Number(o[k]) || 0;
+      if (!v) return;
+      if (since && Math.abs(v) < since) return;
+      if (!rm[k] || Math.abs(v) > Math.abs(rm[k])) rm[k] = v;
+    });
+  });
+  out.recMarks = rm;
 
   /* AI 配置与讲解缓存：配置按保存时间新的胜出；缓存按题取更新的，超上限裁剪 */
   const aA = objOf(A.ai), aB = objOf(b.ai);
@@ -3828,6 +3968,7 @@ window.__yishu = {
   quizStats: function () { quizEnsure(); return { total: ALLQ.length, real: QDATA.length, chapter: CHDATA.length, years: Q_YEARS.slice(), wrong: wrongCount(), done: Object.keys(S.quiz.done).length, attempts: S.quiz.stat.n, ok: S.quiz.stat.ok }; },
   rec: function (n) { recEnsure(); return S.srs.ch[String(n)]; },
   ivs: IVS.slice(),
+  marks: { total: recMarkTotal, count: recMarkCount, toggle: recMarkToggle, clear: recMarkClear },
   merge: mergeState,
   syncNow: syncNow,
   syncTest: syncTest,

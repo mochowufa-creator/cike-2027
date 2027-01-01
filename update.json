@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.01.1104",
-  "version": "1.0.5",
-  "notes": "新增 AI 错题讲解：设置里填 OpenAI 兼容接口与 API Key（智谱 / DeepSeek / 通义千问·百炼 / Kimi 预设，通义预设模型已修正为 qwen-flash）后，错题本和答错的题可一键让 AI 讲考点、错因和记忆口诀；讲解缓存并随双端同步。",
+  "ver": "2027.01.01.2148",
+  "version": "1.0.6",
+  "notes": "背诵新增「没背熟」划线：展开任意章节点「划线标记」，点段落即可划出没背熟的句子（波浪下划线+荧光底色+「没背熟」角标），再点取消；背诵页顶部会提醒还有几处划线的没背熟并可一键直达，遮罩背诵时划线角标仍然可见；划线支持双端同步，随清空一并清除。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"
