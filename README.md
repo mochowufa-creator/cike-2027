@@ -10,7 +10,7 @@
 | 安卓手机 | 1.0.12 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
 | Windows 安装版 | 1.0.10 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.12/cike-2027-windows-setup.exe) |
 | Windows 绿色版（免安装） | 1.0.10 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.12/cike-2027-windows-portable.exe) |
-| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.02.2052 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
+| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.02.2056 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
 
 > App 现含七大分区：此刻 · 答题 · 错题本 · 背诵 · **英语**（背单词/英语题库/英语资料） · 记录 · 设置。
 > 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.12）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
@@ -48,7 +48,7 @@
 
 | 组件 | 版本 |
 |---|---|
-| 页面 `APP_BUILD` | `2027.01.02.2052` |
+| 页面 `APP_BUILD` | `2027.01.02.2056` |
 | 安卓 App | `1.0.12`（versionCode 13，约 0.91 MB） |
 | Windows 桌面 | `1.0.7`（Electron 33，绿色版 / 安装版各约 75 MB） |
 
