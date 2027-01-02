@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.01.2203",
-  "version": "1.0.7",
-  "notes": "背诵新增「遗忘曲线」：按 SRS 算法 R(t)=e^(−t/S) 与真实复习日志实时计算（不是示意图）。整体/单章切换，过去 14 天实际轨迹 + 未来 60 天按排期复习对比一直不复习，显示现在 R、稳定度 S 与 +7 天 / +30 天预测；复习日志随双端同步，清空一并清除。",
+  "ver": "2027.01.02.1937",
+  "version": "1.0.8",
+  "notes": "答题改为「下一题即答案」：去掉「提交答案」按钮和答完的弹窗提示，选好答案点「下一题」直接判分并公布正确答案；没作答或主观题则公布答案后自评「会 / 不熟」。其余功能不变。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#faf9f5">
-<meta name="app-build" content="2027.01.01.2203">
+<meta name="app-build" content="2027.01.02.1937">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="此刻 · 倒计时与每日记录（离线单文件）">
@@ -1392,8 +1392,7 @@ html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
             <div class="qbar" id="qBar">
               <span class="qbar__pos" id="qPos"></span>
               <button class="btn btn--mini" id="qPrev" type="button">上一题</button>
-              <button class="btn btn--primary" id="qSubmit" type="button">提交答案</button>
-              <button class="btn btn--mini" id="qNext" type="button">下一题</button>
+              <button class="btn btn--primary" id="qNext" type="button">下一题</button>
               <button class="btn btn--mini" id="qRand" type="button">随机</button>
             </div>
           </article>
@@ -2375,7 +2374,7 @@ function bind() {
 /* ============================================================================
    10 · 答题区（历年真题 2014–2026）· 错题本 · 即时公布答案
    ============================================================================ */
-const APP_BUILD = '2027.01.01.2203';
+const APP_BUILD = '2027.01.02.1937';
 const QDATA = (function () { try { return JSON.parse($('#quizData').textContent || '[]'); } catch (e) { return []; } })();
 const NDATA = (function () { try { return JSON.parse($('#notesData').textContent || '[]'); } catch (e) { return []; } })();
 const CHDATA = (function () { try { return JSON.parse($('#chapterData').textContent || '[]'); } catch (e) { return []; } })();
@@ -2566,7 +2565,7 @@ function qHeadHTML(q, pool) {
 }
 function qBodyHTML(q) {
   if (q.type === 'single' || q.type === 'multi') {
-    if (!q.opts || !q.opts.length) return '<p class="qhint">原卷此处未印选项：点「提交答案」直接公布答案键，再自评「会 / 不熟」。</p>';
+    if (!q.opts || !q.opts.length) return '<p class="qhint">原卷此处未印选项：点「下一题」直接公布答案键，再自评「会 / 不熟」。</p>';
     const on = q.type === 'single' ? qSt.sel : (qSt.sel || []);
     let h = '<div class="opts">';
     for (let i = 0; i < q.opts.length; i++) {
@@ -2577,9 +2576,9 @@ function qBodyHTML(q) {
     return h + '</div>';
   }
   if (q.type === 'fill') {
-    return '<input class="qtext" id="qText" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="写出括号里的内容" value="' + esc(qSt.sel || '') + '">';
+    return '<input class="qtext" id="qText" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="写出括号里的内容，点「下一题」判对错" value="' + esc(qSt.sel || '') + '">';
   }
-  return '<textarea class="qtext" id="qText" rows="4" placeholder="先自己写 / 说一遍要点（也可以留空，直接看参考答案自评）">' + esc(qSt.sel || '') + '</textarea>';
+  return '<textarea class="qtext" id="qText" rows="4" placeholder="先自己写 / 说一遍要点（也可以留空，点「下一题」直接看参考答案自评）">' + esc(qSt.sel || '') + '</textarea>';
 }
 function qAnsHTML(q, res) {
   const ok = res === 'ok';
@@ -2645,11 +2644,11 @@ function qzRender() {
 
   head.innerHTML = qHeadHTML(q, pool);
   stem.textContent = qStemText(q);
-  hint.textContent = (q.type === 'single' || q.type === 'multi') && !qIsChoice(q) ? '原卷未印选项 · 点「提交答案」看答案键，再自评「会 / 不熟」。'
-    : q.type === 'single' ? '单选 · 点选项选中，再点「提交答案」马上公布正确答案。'
-    : q.type === 'multi' ? '多选 · 可多选，全部选完后点「提交答案」；多选、少选、错选都算错。'
-    : q.type === 'fill' ? '填空 · 写好答案后点「提交答案」，会自动判对错。'
-    : '主观题 · 先自己写要点，再点「提交答案」对照参考答案自评。';
+  hint.textContent = (q.type === 'single' || q.type === 'multi') && !qIsChoice(q) ? '原卷未印选项 · 点「下一题」看答案键，再自评「会 / 不熟」。'
+    : q.type === 'single' ? '单选 · 点选项选中，点「下一题」直接出答案。'
+    : q.type === 'multi' ? '多选 · 可多选；点「下一题」直接出答案，多选、少选、错选都算错。'
+    : q.type === 'fill' ? '填空 · 写好答案后点「下一题」，会自动判对错。'
+    : '主观题 · 先自己写要点，点「下一题」对照参考答案自评。';
   body.innerHTML = qBodyHTML(q);
   body.querySelectorAll('button,input,textarea').forEach(function (el) { if (qSt.answered) el.disabled = true; });
 
@@ -2674,13 +2673,8 @@ function qzRender() {
     ans.hidden = true; ans.innerHTML = '';
   }
 
-  // 底部按钮状态
-  const sub = $('#qSubmit');
-  if (sub) {
-    sub.disabled = qSt.answered;
-    sub.textContent = qSt.answered ? '已公布答案' : '提交答案';
-  }
-  const prev = $('#qPrev'), next = $('#qNext'), rand = $('#qRand');
+  // 底部按钮状态：「下一题」即出答案，无单独提交按钮
+  const next = $('#qNext'), prev = $('#qPrev'), rand = $('#qRand');
   if (prev) { prev.disabled = pool.length < 2; }
   if (next) { next.disabled = pool.length < 2; }
   if (rand) { rand.disabled = pool.length < 2; }
@@ -2788,38 +2782,54 @@ function qzRecord(q, ok, sel) {
   if (!ok) wrongAdd(q.id);
   save();
 }
-function qzSubmit() {
+function qzReveal() {
   quizEnsure();
   const q = QBY[S.quiz.cur]; if (!q || qSt.answered) return;
   if (qIsChoice(q)) {
-    if (q.type === 'single' && !qSt.sel) { toast('先选一个选项'); pulse($('#qBody')); return; }
-    if (q.type === 'multi' && !(qSt.sel && qSt.sel.length)) { toast('至少选一个选项'); pulse($('#qBody')); return; }
+    const picked = q.type === 'multi' ? (qSt.sel || []) : (qSt.sel ? [qSt.sel] : []);
+    if (!picked.length) {
+      // 没作答：直接公布答案，自评「会 / 不熟」
+      qSt.answered = true; qSt.result = 'self';
+      qzRender();
+      qzAnsShow();
+      return;
+    }
     const sel = q.type === 'multi' ? qSt.sel.slice().sort().join('') : qSt.sel;
     const ok = quizGrade(q, sel);
     qSt.answered = true; qSt.result = ok ? 'ok' : 'bad';
     qzRecord(q, ok, sel);
     qzRender();
-    toast(ok ? '答对了 · 记住它' : '答错了 · 已加入错题本');
-    pulse($('#qCard'));
+    qzAnsShow();
     return;
   }
   if (q.type === 'fill') {
     const inp = $('#qText'); qSt.sel = inp ? inp.value : (qSt.sel || '');
-    if (!String(qSt.sel).trim()) { toast('先写下答案'); pulse(inp); return; }
+    if (!String(qSt.sel).trim()) {
+      qSt.answered = true; qSt.result = 'self';
+      qzRender();
+      qzAnsShow();
+      return;
+    }
     const ok = quizGrade(q, qSt.sel);
     qSt.answered = true; qSt.result = ok ? 'ok' : 'bad';
     qzRecord(q, ok, qSt.sel);
     qzRender();
-    toast(ok ? '答对了 · 记住它' : '没写对 · 已加入错题本');
-    pulse($('#qCard'));
+    qzAnsShow();
     return;
   }
-  // 主观题：先公布参考答案，再自评
+  // 主观题：公布参考答案，再自评
   const ta = $('#qText'); qSt.sel = ta ? ta.value : (qSt.sel || '');
   qSt.answered = true; qSt.result = 'self';
   qzRender();
+  qzAnsShow();
+}
+function qzAnsShow() {
   const a = $('#qAns');
   if (a && a.scrollIntoView) a.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'nearest' });
+}
+function qzNextAct() {
+  if (qSt.answered) { qzGo(1); return; }   // 已出答案：真正翻到下一题
+  qzReveal();                               // 未出答案：按「下一题」直接公布答案
 }
 function qzSelf(kind) {
   const q = QBY[S.quiz.cur]; if (!q || !qSt.answered || qSt.result !== 'self') return;
@@ -2827,7 +2837,6 @@ function qzSelf(kind) {
   qSt.result = ok ? 'ok' : 'bad';
   qzRecord(q, ok, qSt.sel);
   qzRender();
-  toast(ok ? '记下了 · 这题算你会了' : '已加入错题本 · 多回顾几次');
 }
 function qzWrongAct(id, act, btn) {
   const q = QBY[id]; if (!q) return;
@@ -2882,7 +2891,7 @@ function qzInit() {
     });
     body.addEventListener('keydown', function (e) {
       if (!e.target || e.target.id !== 'qText') return;
-      if (e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey)) { e.preventDefault(); qzSubmit(); }
+      if (e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey)) { e.preventDefault(); qzReveal(); }
     });
   }
   const ans = $('#qAns');
@@ -2890,9 +2899,8 @@ function qzInit() {
     const b = e.target.closest('[data-self]'); if (!b) return;
     qzSelf(b.getAttribute('data-self'));
   });
-  const sub = $('#qSubmit'); if (sub) sub.addEventListener('click', qzSubmit);
   const prev = $('#qPrev'); if (prev) prev.addEventListener('click', function () { qzGo(-1); });
-  const next = $('#qNext'); if (next) next.addEventListener('click', function () { qzGo(1); });
+  const next = $('#qNext'); if (next) next.addEventListener('click', qzNextAct);
   const rand = $('#qRand'); if (rand) rand.addEventListener('click', function () {
     const pool = quizPool(); if (pool.length < 2) return;
     let q = pool[Math.floor(Math.random() * pool.length)], guard = 0;
@@ -2909,7 +2917,7 @@ function qzInit() {
   const alg = $('#quizAlgo');
   if (alg) alg.innerHTML =
     '<li><b>两套题库</b>：「历年真题」673 道来自 2014–2026 年原卷；「章节题库」622 道按教材 12 章整理，选「章节题库」后可按章节、题型筛选。</li>'
-    + '<li><b>即时公布</b>：点「提交答案」立刻给出正确答案；单选 / 多选 / 填空自动判分，主观题对照参考答案自评。</li>'
+    + '<li><b>即时公布</b>：点「下一题」立刻公布答案；单选 / 多选 / 填空自动判分；没作答或主观题公布答案后自评「会 / 不熟」。答完不弹任何提示。</li>'
     + '<li><b>错题本</b>：两套题库答错、填空没写对、自评「不熟」的题统一进入错题本，可看答案、重做、移出。</li>'
     + '<li><b>原卷说明</b>：2026 年卷缺少第 47、49、52 题（原卷未印），第 26 题原卷未印选项，均如实保留。</li>'
     + '<li><b>答题区与背诵区分离</b>：题目只在「答题」，章节笔记只在「背诵」，互不混排。</li>';
