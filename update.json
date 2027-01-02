@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.02.1942",
-  "version": "1.0.9",
-  "notes": "选择题新增键盘快捷键：小键盘 / 主键盘的 1–4 依次选 A–D（多选再按一次取消），配合「下一题即答案」全程不用鼠标也能刷题；出答案后按键无效。",
+  "ver": "2027.01.02.1949",
+  "version": "1.0.10",
+  "notes": "题库勘误：第一章第 3 题「文以载道说」正确答案修正为 B（刘勰），原卷 A（朱熹）有误。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"

@@ -7,12 +7,12 @@
 
 | 平台 | 版本 | 下载地址 |
 |---|---|---|
-| 安卓手机 | 1.0.9 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
-| Windows 安装版 | 1.0.7 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.9/cike-2027-windows-setup.exe) |
-| Windows 绿色版（免安装） | 1.0.7 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.9/cike-2027-windows-portable.exe) |
-| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.02.1942 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
+| 安卓手机 | 1.0.10 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
+| Windows 安装版 | 1.0.8 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.10/cike-2027-windows-setup.exe) |
+| Windows 绿色版（免安装） | 1.0.8 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.10/cike-2027-windows-portable.exe) |
+| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.02.1949 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
 
-> 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.9）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
+> 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.10）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
 
 ## 功能
 
@@ -47,8 +47,8 @@
 
 | 组件 | 版本 |
 |---|---|
-| 页面 `APP_BUILD` | `2027.01.02.1942` |
-| 安卓 App | `1.0.9`（versionCode 10，约 456 KB） |
+| 页面 `APP_BUILD` | `2027.01.02.1949` |
+| 安卓 App | `1.0.10`（versionCode 11，约 464 KB） |
 | Windows 桌面 | `1.0.7`（Electron 33，绿色版 / 安装版各约 75 MB） |
 
 - **2027-01-02（二）**：选择题新增键盘快捷键：小键盘 / 主键盘 1–4 依次选 A–D，多选可再按一次取消；出答案后按键无效。
