@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.02.2031",
-  "version": "1.0.11",
-  "notes": "题库改为两级导航：先选「历年真题 / 章节题库」，点开再选年份 / 章节；错题本独立成页（底部导航直达，可看答案、重做、移出、AI 讲解）；背诵页新增快捷键：小键盘 5 进入 / 退出「划线标记」。",
+  "ver": "2027.01.02.2052",
+  "version": "1.0.12",
+  "notes": "新增「英语」分区：黑龙江专升本英语背单词（核心3400/高频98/短语500，四选一+拼写+复习+错词本）、英语题库（12年真题+5套模拟+语法160题+阅读175题）与英语资料15册，全部并入同一个 App；英语数据独立存储，与艺术概论互不混淆。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"
