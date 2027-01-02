@@ -7,16 +7,16 @@
 
 | 平台 | 版本 | 下载地址 |
 |---|---|---|
-| 安卓手机 | 1.0.8 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
-| Windows 安装版 | 1.0.6 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.8/cike-2027-windows-setup.exe) |
-| Windows 绿色版（免安装） | 1.0.6 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.8/cike-2027-windows-portable.exe) |
-| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.02.1937 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
+| 安卓手机 | 1.0.9 | [cike-2027-android.apk](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk) |
+| Windows 安装版 | 1.0.7 | [cike-2027-windows-setup.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.9/cike-2027-windows-setup.exe) |
+| Windows 绿色版（免安装） | 1.0.7 | [cike-2027-windows-portable.exe](https://github.com/mochowufa-creator/cike-2027/releases/download/v1.0.9/cike-2027-windows-portable.exe) |
+| 网页版（电脑 / 手机浏览器直接打开） | 2027.01.02.1942 | [cike-2027.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027.html) · [cike-2027-mobile.html](https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-mobile.html) |
 
-> 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.8）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
+> 两个桌面 exe 放在 [Releases](https://github.com/mochowufa-creator/cike-2027/releases) 里（v1.0.9）；安卓 APK 与网页版直接点上面表格里的链接即可下载。
 
 ## 功能
 
-- **答题**：历年真题 **673** 道（2014–2026 年，13 届原卷）+ **章节题库 622 道（12 章）**，覆盖单选、多选、填空、名词解释、简答、论述六种题型；选「章节题库」后可按 **第 1–12 章** 与题型筛选。**点「下一题」直接公布答案**（没有单独的提交按钮，答完也不弹提示）：单选 / 多选 / 填空自动判分；没作答或主观题公布答案后自评「会 / 不熟」；错题本自动收集，可看答案、重做、移出。
+- **答题**：历年真题 **673** 道（2014–2026 年，13 届原卷）+ **章节题库 622 道（12 章）**，覆盖单选、多选、填空、名词解释、简答、论述六种题型；选「章节题库」后可按 **第 1–12 章** 与题型筛选。**点「下一题」直接公布答案**（没有单独的提交按钮，答完也不弹提示），选择题支持**小键盘 / 主键盘 1–4 快捷选 A–D**（多选再按一次取消）：单选 / 多选 / 填空自动判分；没作答或主观题公布答案后自评「会 / 不熟」；错题本自动收集，可看答案、重做、移出。
 - **背诵**：12 章教材笔记，艾宾浩斯 / SRS 间隔复习；每章「全部背完」「几个不熟」自动算出下次复习日期；支持遮罩回忆自测。
 - **遗忘曲线（新）**：背诵页实时画出你的遗忘曲线，不是示意图——按背诵算法的记忆模型 R(t)=e^(−t/S) 和你每次点「全部背完 / 几个不熟」记下的真实复习日志逐日计算。可看「整体」或单章：过去 14 天实际轨迹、未来 60 天按排期复习（到期跳回再随更长的稳定度缓慢衰减）与一直不复习的衰减对比；顶部实时显示现在可提取率 R、平均稳定度 S、按计划 / 不复习 +7 天预测，遮罩背诵和划线照旧可用。
 - **没背熟划线**：展开任意章节点「划线标记」，点段落即可划出没背熟的句子（波浪下划线 + 荧光底色 + 「没背熟」角标），再点一次取消；背诵页顶部会提醒「还有 N 处划线的没背熟」并可一键直达，遮罩背诵时划线角标仍然可见，侧栏「记忆状态」也有计数。
@@ -47,10 +47,11 @@
 
 | 组件 | 版本 |
 |---|---|
-| 页面 `APP_BUILD` | `2027.01.02.1937` |
-| 安卓 App | `1.0.8`（versionCode 9，约 456 KB） |
-| Windows 桌面 | `1.0.6`（Electron 33，绿色版 / 安装版各约 75 MB） |
+| 页面 `APP_BUILD` | `2027.01.02.1942` |
+| 安卓 App | `1.0.9`（versionCode 10，约 456 KB） |
+| Windows 桌面 | `1.0.7`（Electron 33，绿色版 / 安装版各约 75 MB） |
 
+- **2027-01-02（二）**：选择题新增键盘快捷键：小键盘 / 主键盘 1–4 依次选 A–D，多选可再按一次取消；出答案后按键无效。
 - **2027-01-02**：答题改为「下一题即答案」：去掉「提交答案」按钮与答完的弹窗提示，点「下一题」直接判分并公布答案；没作答的题公布答案后自评「会 / 不熟」。
 - **2027-01-01（五）**：背诵新增「遗忘曲线」：按 SRS 算法 R(t)=e^(−t/S) 与真实复习日志计算，过去实际轨迹 + 未来按排期 / 不复习对比，整体与单章可切换，数据随双端同步。
 - **2027-01-01（四）**：背诵新增「没背熟」划线标记与背诵提醒（划线段落荧光波浪线 + 角标，遮罩时角标仍可见，顶部提醒条一键直达，双端同步）。

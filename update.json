@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.02.1937",
-  "version": "1.0.8",
-  "notes": "答题改为「下一题即答案」：去掉「提交答案」按钮和答完的弹窗提示，选好答案点「下一题」直接判分并公布正确答案；没作答或主观题则公布答案后自评「会 / 不熟」。其余功能不变。",
+  "ver": "2027.01.02.1942",
+  "version": "1.0.9",
+  "notes": "选择题新增键盘快捷键：小键盘 / 主键盘的 1–4 依次选 A–D（多选再按一次取消），配合「下一题即答案」全程不用鼠标也能刷题；出答案后按键无效。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"
