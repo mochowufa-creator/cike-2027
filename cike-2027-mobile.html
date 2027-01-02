@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#faf9f5">
-<meta name="app-build" content="2027.01.02.1949">
+<meta name="app-build" content="2027.01.02.2031">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1075,8 +1075,8 @@ html[data-theme="dark"] .note-pw.is-mark>.note-p{background:linear-gradient(tran
 .syncstate.is-busy i{background:var(--amber)}
 
 /* 顶栏 / 侧栏 5 项导航 */
-.dock__inner{grid-template-columns:repeat(5,1fr)}
-.dock__ind{width:calc((100% - 10px)/5)}
+.dock__inner{grid-template-columns:repeat(6,1fr)}
+.dock__ind{width:calc((100% - 10px)/6)}
 .dock__btn{font-size:10px;letter-spacing:.03em}
 .dock__btn svg{width:20px;height:20px}
 
@@ -1208,6 +1208,25 @@ html[data-theme="dark"] .rcv-legend i.is-plan{border-top-color:var(--sage)}
 html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
 @media (max-width:420px){.rcv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ===== 题库两级导航：大类入口大按钮 ===== */
+.srcchip{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  min-width:150px;flex:1 1 150px;
+  border:1.5px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.55);padding:10px 14px;cursor:pointer;
+  font-family:inherit;text-align:left;color:var(--ink-2);
+  transition:border-color .15s ease, background .15s ease, transform .1s ease;
+}
+html[data-theme="dark"] .srcchip{background:rgba(255,255,255,.05)}
+.srcchip:active{transform:scale(.97)}
+.srcchip__t{font-size:14px;font-weight:700;color:var(--ink-1)}
+.srcchip__n{font-size:12px;font-weight:600;color:var(--terra-ink)}
+.srcchip__d{font-size:11px;color:var(--ink-3)}
+.srcchip.is-on{background:var(--terra-soft);border-color:rgba(217,119,87,.5)}
+.srcchip.is-on .srcchip__t{color:var(--terra-ink)}
+#qzOpenPanel{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+#qzOpenPanel[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1243,6 +1262,10 @@ html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
       <button class="nav__btn" data-view="quiz" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="3.4"/><path d="M8.6 12.1l2.4 2.4 4.5-5"/></svg>
         <span>答题</span>
+      </button>
+      <button class="nav__btn" data-view="wrong" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l9 15.6H3z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r="0.4" fill="currentColor"/></svg>
+        <span>错题本</span>
       </button>
       <button class="nav__btn" data-view="recite" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5.2 7.6 4.8 5 5.4v12c2.6-.6 5-.2 7 1.2 2-1.4 4.4-1.8 7-1.2v-12c-2.6-.6-5-.2-7 1.2z"/><path d="M12 6.6v12"/></svg>
@@ -1373,12 +1396,10 @@ html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
           <article class="card" id="qzBarCard">
             <div class="qzbar">
               <div class="qzrow"><span class="qzrow__lab">题库</span><span class="qzrow__chips" id="quizSrcTabs"></span></div>
-              <div class="qzrow" id="qzYearRow"><span class="qzrow__lab">年份</span><span class="qzrow__chips" id="quizYearChips"></span></div>
-              <div class="qzrow" id="qzChRow" hidden><span class="qzrow__lab">章节</span><span class="qzrow__chips" id="quizChChips"></span></div>
-              <div class="qzrow"><span class="qzrow__lab">题型</span><span class="qzrow__chips" id="quizTypeChips"></span></div>
-              <div class="qzmodes" id="modeTabs">
-                <button class="mode-tab is-on" data-mode="run" id="modeRun" type="button">刷题 · 历年真题</button>
-                <button class="mode-tab" data-mode="wrong" type="button">错题本 <b id="wbCount">0</b></button>
+              <div id="qzOpenPanel" hidden>
+                <div class="qzrow" id="qzYearRow"><span class="qzrow__lab">年份</span><span class="qzrow__chips" id="quizYearChips"></span></div>
+                <div class="qzrow" id="qzChRow" hidden><span class="qzrow__lab">章节</span><span class="qzrow__chips" id="quizChChips"></span></div>
+                <div class="qzrow"><span class="qzrow__lab">题型</span><span class="qzrow__chips" id="quizTypeChips"></span></div>
               </div>
               <div class="qzdone" id="qzDone" aria-live="polite">
                 <span>一共做了</span><b id="qzDoneN">0</b><span>题</span>
@@ -1401,14 +1422,6 @@ html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
             </div>
           </article>
 
-          <article class="card" id="wrongCard">
-            <div class="wrong-head">
-              <h3>错题本</h3>
-              <span class="chip chip--mono" id="wbCount2">0 题</span>
-            </div>
-            <p class="qztip" id="wbTip">答错、填空没写对、主观题自评「不熟」的题会自动收进来；可以在这里看答案、重做、移出。</p>
-            <div class="wblist" id="wbList"></div>
-          </article>
         </div>
 
         <aside class="qzside">
@@ -1424,6 +1437,18 @@ html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
           </article>
         </aside>
       </div>
+    </section>
+
+    <!-- ============ 错题本（独立页） ============ -->
+    <section class="view" id="v-wrong" aria-label="错题本">
+      <article class="card" id="wrongCard">
+        <div class="wrong-head">
+          <h3>错题本</h3>
+          <span class="chip chip--mono" id="wbCount2">0 题</span>
+        </div>
+        <p class="qztip" id="wbTip">答错、填空没写对、主观题自评「不熟」的题会自动收进来；可以在这里看答案、重做、移出。</p>
+        <div class="wblist" id="wbList"></div>
+      </article>
     </section>
 
     <!-- ============ 背诵 ============ -->
@@ -1636,6 +1661,10 @@ html[data-theme="dark"] .rcv-legend i.is-no{border-top:2px dashed var(--amber)}
       <button class="dock__btn" data-view="quiz" role="tab" aria-selected="false" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="3.4"/><path d="M8.6 12.1l2.4 2.4 4.5-5"/></svg>
         <span>答题</span>
+      </button>
+      <button class="dock__btn" data-view="wrong" role="tab" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l9 15.6H3z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.8" r="0.4" fill="currentColor"/></svg>
+        <span>错题本</span>
       </button>
       <button class="dock__btn" data-view="recite" role="tab" aria-selected="false" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5.2 7.6 4.8 5 5.4v12c2.6-.6 5-.2 7 1.2 2-1.4 4.4-1.8 7-1.2v-12c-2.6-.6-5-.2-7 1.2z"/><path d="M12 6.6v12"/></svg>
@@ -2293,7 +2322,7 @@ function wipeAll() {
 /* ============================================================================
    07 · 视图切换与事件绑定
    ============================================================================ */
-const VIEW_TITLE = { now: '此刻', quiz: '答题', recite: '背诵', logs: '记录', settings: '设置' };
+const VIEW_TITLE = { now: '此刻', quiz: '答题', wrong: '错题本', recite: '背诵', logs: '记录', settings: '设置' };
 let view = 'now';
 function setView(v, opts) {
   view = VIEW_TITLE[v] ? v : 'now';
@@ -2305,9 +2334,10 @@ function setView(v, opts) {
     else { if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   });
   $('#viewTitle').textContent = VIEW_TITLE[view];
-  $('#dockInd').style.setProperty('--i', String(['now', 'quiz', 'recite', 'logs', 'settings'].indexOf(view)));
+  $('#dockInd').style.setProperty('--i', String(['now', 'quiz', 'wrong', 'recite', 'logs', 'settings'].indexOf(view)));
   if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
   if (view === 'quiz' && typeof qzOnShow === 'function') qzOnShow();
+  else if (view === 'wrong' && typeof renderWrong === 'function') renderWrong();
   else if (view === 'recite' && typeof rcOnShow === 'function') rcOnShow();
   requestAnimationFrame(() => { if (window.LG) window.LG.refresh(); });
 }
@@ -2378,7 +2408,7 @@ function bind() {
 /* ============================================================================
    10 · 答题区（历年真题 2014–2026）· 错题本 · 即时公布答案
    ============================================================================ */
-const APP_BUILD = '2027.01.02.1949';
+const APP_BUILD = '2027.01.02.2031';
 const QDATA = (function () { try { return JSON.parse($('#quizData').textContent || '[]'); } catch (e) { return []; } })();
 const NDATA = (function () { try { return JSON.parse($('#notesData').textContent || '[]'); } catch (e) { return []; } })();
 const CHDATA = (function () { try { return JSON.parse($('#chapterData').textContent || '[]'); } catch (e) { return []; } })();
@@ -2480,10 +2510,6 @@ function wrongCount() { quizEnsure(); return Object.keys(S.quiz.wrong).length; }
 function quizPool() {
   quizEnsure();
   const f = S.quiz.filter;
-  if (f.mode === 'wrong') {
-    return Object.keys(S.quiz.wrong).map(function (id) { return QBY[id]; }).filter(Boolean)
-      .sort(function (a, b) { return (S.quiz.wrong[b.id].at || 0) - (S.quiz.wrong[a.id].at || 0); });
-  }
   const src = f.src === 'ch' ? CHDATA : QDATA;
   const pick = function (useType) {
     return src.filter(function (q) {
@@ -2504,14 +2530,17 @@ function chCount(ch) {
   for (let i = 0; i < CHDATA.length; i++) if (String(CHDATA[i].ch) === String(ch)) n++;
   return n;
 }
+let qzSrcOpen = null; // 两级导航：点开「历年真题 / 章节题库」后才显示年份 / 章节 / 题型筛选
 function quizChips() {
   quizEnsure();
   const f = S.quiz.filter;
   const chMode = f.src === 'ch';
   const st = $('#quizSrcTabs');
   if (st) st.innerHTML =
-    '<button class="fchip' + (!chMode ? ' is-on' : '') + '" type="button" data-src="real">历年真题 <b>' + QDATA.length + '</b></button>'
-    + '<button class="fchip' + (chMode ? ' is-on' : '') + '" type="button" data-src="ch">章节题库 <b>' + CHDATA.length + '</b></button>';
+    '<button class="srcchip' + (!chMode ? ' is-on' : '') + '" type="button" data-src="real"><span class="srcchip__t">历年真题</span><span class="srcchip__n">' + QDATA.length + ' 题</span><span class="srcchip__d">' + (chMode ? '' : (qzSrcOpen ? '点击收起 ↑' : '点击展开年份 ↓')) + '</span></button>'
+    + '<button class="srcchip' + (chMode ? ' is-on' : '') + '" type="button" data-src="ch"><span class="srcchip__t">章节题库</span><span class="srcchip__n">' + CHDATA.length + ' 题</span><span class="srcchip__d">' + (chMode ? (qzSrcOpen ? '点击收起 ↑' : '点击展开章节 ↓') : '') + '</span></button>';
+  const panel = $('#qzOpenPanel');
+  if (panel) panel.hidden = !qzSrcOpen;
   const yRow = $('#qzYearRow'), cRow = $('#qzChRow');
   if (yRow) yRow.hidden = chMode;
   if (cRow) cRow.hidden = !chMode;
@@ -2540,9 +2569,6 @@ function quizChips() {
     th += '<button class="fchip' + (f.t === t ? ' is-on' : '') + '" type="button" data-t="' + t + '">' + TYPE_SHORT[t] + ' <b>' + n + '</b></button>';
   }
   const te = $('#quizTypeChips'); if (te) te.innerHTML = th;
-  $$('#modeTabs .mode-tab').forEach(function (b) { b.classList.toggle('is-on', b.dataset.mode === f.mode); });
-  const runBtn = $('#modeRun'); if (runBtn) runBtn.textContent = chMode ? '刷题 · 章节题库' : '刷题 · 历年真题';
-  const wc = $('#wbCount'); if (wc) wc.textContent = String(wrongCount());
   const wc2 = $('#wbCount2'); if (wc2) wc2.textContent = wrongCount() + ' 题';
 }
 
@@ -2629,10 +2655,9 @@ function qzRender() {
   if (!qcard) return;
 
   if (!pool.length) {
-    const wrongMode = S.quiz.filter.mode === 'wrong';
-    head.innerHTML = wrongMode ? '<span class="qbadge qbadge--ok">错题本</span>' : '';
-    stem.textContent = wrongMode ? '错题本还是空的' : '这个筛选下没有题目';
-    hint.textContent = wrongMode ? '答错、填空没写对、或主观题自评「不熟」的题，会自动出现在这里。' : '换一个题库、年份 / 章节或题型试试。';
+    head.innerHTML = '';
+    stem.textContent = '这个筛选下没有题目';
+    hint.textContent = '先在上面点开「历年真题」或「章节题库」，再选年份 / 章节；换一个题型试试。';
     body.innerHTML = '';
     ans.hidden = true; ans.innerHTML = '';
     if (bar) bar.style.display = 'none';
@@ -2709,7 +2734,7 @@ function quizStats(pool) {
   if (prog) prog.style.width = (ALLQ.length ? (doneIds.length / ALLQ.length) * 100 : 0).toFixed(1) + '%';
   const tip = $('#qzStatTip'); if (!tip) return;
   const f = S.quiz.filter;
-  if (f.mode === 'wrong') tip.innerHTML = '当前在 <b>错题本</b>：共 ' + pool.length + ' 题，按最近加入排序。';
+  if (false) tip.innerHTML = '';
   else {
     const srcTxt = f.src === 'ch'
       ? ('章节题库' + (f.ch === 'all' ? ' · 全部章节' : ' · 第' + f.ch + '章 ' + CH_TITLE[f.ch]))
@@ -2849,12 +2874,12 @@ function qzWrongAct(id, act, btn) {
     return;
   }
   if (act === 'del') {
-    wrongDel(id); save(); qzRender();
+    wrongDel(id); save(); qzRender(); renderWrong();
     toast('已移出错题本');
     return;
   }
   if (act === 'do') {
-    if (S.quiz.filter.mode !== 'wrong') { S.quiz.filter.mode = 'wrong'; }
+    if (typeof setView === 'function') setView('quiz');
     S.quiz.cur = id; qzResetSel(); save(); qzRender();
     const el = $('#qCard'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
   }
@@ -2863,10 +2888,13 @@ function qzWrongAct(id, act, btn) {
 /* ---------- 初始化与绑定 ---------- */
 function qzInit() {
   quizEnsure();
-  const sc = $('#quizSrcTabs'), cc = $('#quizChChips'), yc = $('#quizYearChips'), tc = $('#quizTypeChips'), mt = $('#modeTabs');
+  const sc = $('#quizSrcTabs'), cc = $('#quizChChips'), yc = $('#quizYearChips'), tc = $('#quizTypeChips');
   if (sc) sc.addEventListener('click', function (e) {
     const b = e.target.closest('[data-src]'); if (!b) return;
-    S.quiz.filter.src = b.getAttribute('data-src') === 'ch' ? 'ch' : 'real'; S.quiz.cur = ''; qzResetSel(); save(); qzRender();
+    const src = b.getAttribute('data-src') === 'ch' ? 'ch' : 'real';
+    if (qzSrcOpen === src) { qzSrcOpen = null; }               // 再点一次收起
+    else { qzSrcOpen = src; S.quiz.filter.src = src; }
+    S.quiz.cur = ''; qzResetSel(); save(); qzRender();
   });
   if (cc) cc.addEventListener('click', function (e) {
     const b = e.target.closest('[data-ch]'); if (!b) return;
@@ -2879,10 +2907,6 @@ function qzInit() {
   if (tc) tc.addEventListener('click', function (e) {
     const b = e.target.closest('[data-t]'); if (!b) return;
     S.quiz.filter.t = b.getAttribute('data-t'); S.quiz.cur = ''; qzResetSel(); save(); qzRender();
-  });
-  if (mt) mt.addEventListener('click', function (e) {
-    const b = e.target.closest('[data-mode]'); if (!b) return;
-    S.quiz.filter.mode = b.getAttribute('data-mode'); S.quiz.cur = ''; qzResetSel(); save(); qzRender();
   });
   const body = $('#qBody');
   if (body) {
@@ -2898,12 +2922,20 @@ function qzInit() {
       if (e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey)) { e.preventDefault(); qzReveal(); }
     });
   }
-  // 键盘快捷键：小键盘 / 主键盘的 1–4 依次选 A–D（仅选择题、未出答案、不在输入框时生效）
+  // 键盘快捷键：答题页小键盘 / 主键盘 1–4 依次选 A–D；背诵页 5 = 划线标记开关（不在输入框时生效）
   document.addEventListener('keydown', function (e) {
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     const m = /^(Numpad|Digit)([1-9])$/.exec(e.code || '');
     if (!m) return;
+    const n = Number(m[1] === 'Digit' ? m[2] : m[2]);
+    if (typeof view === 'string' && view === 'recite') {
+      if (m[2] !== '5') return;
+      e.preventDefault();
+      rcMarkHotkey();
+      return;
+    }
+    if (typeof view === 'string' && view !== 'quiz') return;
     const q = QBY[S.quiz.cur];
     if (!q || !qIsChoice(q) || qSt.answered) return;
     const i = Number(m[2]) - 1;
@@ -2933,8 +2965,10 @@ function qzInit() {
   });
   const alg = $('#quizAlgo');
   if (alg) alg.innerHTML =
-    '<li><b>两套题库</b>：「历年真题」673 道来自 2014–2026 年原卷；「章节题库」622 道按教材 12 章整理，选「章节题库」后可按章节、题型筛选。</li>'
+    '<li><b>两级选题</b>：先点「历年真题」（673 道 · 2014–2026 原卷）或「章节题库」（622 道 · 教材 12 章），点开后才会展开年份 / 章节与题型筛选；再点一次可收起。</li>'
     + '<li><b>即时公布</b>：点「下一题」立刻公布答案；单选 / 多选 / 填空自动判分；没作答或主观题公布答案后自评「会 / 不熟」。答完不弹任何提示。</li>'
+    + '<li><b>错题本独立成页</b>：底部导航「错题本」单独一页，可看答案、重做、移出、AI 讲解；答题页不再混放错题列表。</li>'
+    + '<li><b>快捷键</b>：答题时小键盘 / 主键盘 1–4 选 A–D；背诵页按 5 进入 / 退出「划线标记」。</li>'
     + '<li><b>键盘快捷键</b>：选择题可用小键盘或主键盘的 1–4 依次选 A–D，多选可再按一次取消；已出答案的题按键无效。</li>'
     + '<li><b>错题本</b>：两套题库答错、填空没写对、自评「不熟」的题统一进入错题本，可看答案、重做、移出。</li>'
     + '<li><b>原卷说明</b>：2026 年卷缺少第 47、49、52 题（原卷未印），第 26 题原卷未印选项，均如实保留。</li>'
@@ -2967,6 +3001,21 @@ const noteCache = {};
 let rcOpen = {};
 let rcMask = {};
 let rcMarkMode = {};
+function rcMarkHotkey() { // 快捷键 5：切换当前展开章节的「划线标记」
+  recEnsure();
+  let target = null;
+  Object.keys(rcMarkMode).forEach(function (k) { if (rcMarkMode[k]) target = Number(k); });
+  if (target == null) {
+    const opened = Object.keys(rcOpen).filter(function (k) { return rcOpen[k]; }).map(Number);
+    if (opened.length === 1) target = opened[0];
+  }
+  if (target == null) { toast('先展开一个章节，再按 5 进入 / 退出划线'); return; }
+  rcOpen[target] = true;
+  rcMarkMode[target] = !rcMarkMode[target];
+  if (rcMarkMode[target]) rcMask[target] = false;
+  rcRender();
+  toast(rcMarkMode[target] ? '已进入划线模式：点段落标记「没背熟」' : '已完成划线');
+}
 let rcCurveSel = 'all';
 /* 没背熟的划线：S.recMarks["章节:块序号"] = 时间戳（正数=划了线；负数=取消划线的时间戳，用作同步墓碑） */
 function recMarksEnsure() { if (!S.recMarks || typeof S.recMarks !== 'object') S.recMarks = {}; return S.recMarks; }

@@ -1,7 +1,7 @@
 {
-  "ver": "2027.01.02.1949",
-  "version": "1.0.10",
-  "notes": "题库勘误：第一章第 3 题「文以载道说」正确答案修正为 B（刘勰），原卷 A（朱熹）有误。",
+  "ver": "2027.01.02.2031",
+  "version": "1.0.11",
+  "notes": "题库改为两级导航：先选「历年真题 / 章节题库」，点开再选年份 / 章节；错题本独立成页（底部导航直达，可看答案、重做、移出、AI 讲解）；背诵页新增快捷键：小键盘 5 进入 / 退出「划线标记」。",
   "apk": "https://github.com/mochowufa-creator/cike-2027/raw/main/cike-2027-android.apk",
   "web": "https://github.com/mochowufa-creator/cike-2027",
   "repo": "https://github.com/mochowufa-creator/cike-2027"
